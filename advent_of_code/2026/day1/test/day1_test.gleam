@@ -1,5 +1,5 @@
-import gleeunit
 import day1/internal
+import gleeunit
 
 const test_numbers = [
   57,
@@ -22,7 +22,7 @@ const test_numbers = [
   76,
   43,
   43,
-  76
+  76,
 ]
 
 pub fn main() -> Nil {
@@ -30,5 +30,9 @@ pub fn main() -> Nil {
 }
 
 pub fn mult_three_most_common_ids_test() {
-  assert internal.mult_three_most_common_ids(test_numbers) == 186276
+  assert internal.mult_three_most_common_ids(test_numbers) == 186_276
+}
+
+pub fn mult_three_least_common_ids_test() {
+  assert internal.mult_three_least_common_ids(test_numbers) == 193_050
 }

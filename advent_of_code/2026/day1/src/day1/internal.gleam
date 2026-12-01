@@ -1,12 +1,20 @@
+import gleam/dict
 import gleam/int
 import gleam/list
-import gleam/dict
 import gleam/option
+import gleam/order
 
 pub fn mult_three_most_common_ids(ids: List(Int)) -> Int {
   ids
   |> count
-  |> sort 
+  |> sort(order.reverse(int.compare))
+  |> mult_top
+}
+
+pub fn mult_three_least_common_ids(ids: List(Int)) -> Int {
+  ids
+  |> count
+  |> sort(int.compare)
   |> mult_top
 }
 
@@ -17,29 +25,27 @@ fn count(numbers: List(Int)) -> dict.Dict(Int, Int) {
       option.None -> 0
     }
   }
-  list.fold(numbers, 
-    dict.new(),
-    fn(acc, n) {
-      dict.upsert(acc, n, increment)
-    }
-  )
+  list.fold(numbers, dict.new(), fn(acc, n) { dict.upsert(acc, n, increment) })
 }
 
-fn sort(numbers_by_count: dict.Dict(Int, Int)) -> List(Int) {
-  let sort_numbers = fn(a,b) {
+fn sort(
+  numbers_by_count: dict.Dict(Int, Int),
+  sort_fn: fn(Int, Int) -> order.Order,
+) -> List(Int) {
+  let sort_by = fn(a, b) {
     let #(_, first) = a
     let #(_, second) = b
-    int.compare(second, first)
+    sort_fn(first, second)
   }
   numbers_by_count
   |> dict.to_list
-  |> list.sort(sort_numbers)
+  |> list.sort(sort_by)
   |> list.map(fn(n) { n.0 })
 }
 
 fn mult_top(numbers: List(Int)) -> Int {
   case numbers {
-    [a, b, c, .._] -> a*b*c
+    [a, b, c, ..] -> a * b * c
     _ -> 0
   }
 }
